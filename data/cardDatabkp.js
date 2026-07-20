@@ -1,0 +1,507 @@
+const CARD_DATA = [
+    {
+        image: "assets/images/0/img1000.png",
+        answer: 0,
+        difficulty: 0
+    },
+    {
+        image: "assets/images/1/img1000.png",
+        answer: 1,
+        difficulty: 1
+    },
+    {
+        image: "assets/images/2/img1000.png",
+        answer: 2,
+        difficulty: 2
+    },
+    {
+        image: "assets/images/3/img1000.png",
+        answer: 3,
+        difficulty: 3
+    },
+    {
+        image: "assets/images/4/img1000.png",
+        answer: 4,
+        difficulty: 4
+    },
+    {
+        image: "assets/images/5/img1000.png",
+        answer: 5,
+        difficulty: 5
+    },
+    {
+        image: "assets/images/6/img1000.png",
+        answer: 6,
+        difficulty: 6
+    },
+    {
+        image: "assets/images/7/img1000.png",
+        answer: 7,
+        difficulty: 7
+    },
+    {
+        image: "assets/images/8/img1000.png",
+        answer: 8,
+        difficulty: 8
+    },
+    {
+        image: "assets/images/9/img1000.png",
+        answer: 9,
+        difficulty: 9
+    },
+    {
+        image: "assets/images/10/img1000.png",
+        answer: 10,
+        difficulty: 10
+    },
+    {
+        image: "assets/images/11/img1000.png",
+        answer: 11,
+        difficulty: 11
+    },
+    {
+        image: "assets/images/12/img1000.png",
+        answer: 12,
+        difficulty: 12
+    },
+    {
+        image: "assets/images/13/img1000.png",
+        answer: 13,
+        difficulty: 13
+    },
+    {
+        image: "assets/images/14/img1000.png",
+        answer: 14,
+        difficulty: 14
+    },
+    {
+        image: "assets/images/15/img1000.png",
+        answer: 15,
+        difficulty: 15
+    },
+    {
+        image: "assets/images/16/img1000.png",
+        answer: 16,
+        difficulty: 16
+    },
+    {
+        image: "assets/images/17/img1000.png",
+        answer: 17,
+        difficulty: 17
+    },
+    {
+        image: "assets/images/18/img1000.png",
+        answer: 18,
+        difficulty: 18
+    },
+    {
+        image: "assets/images/19/img1000.png",
+        answer: 19,
+        difficulty: 19
+    },
+    {
+        image: "assets/images/20/img1000.png",
+        answer: 20,
+        difficulty: 20
+    },
+    {
+        image: "assets/images/21/img1000.png",
+        answer: 1,
+        difficulty: 1
+    },
+    {
+        image: "assets/images/22/img1000.png",
+        answer: 2,
+        difficulty: 2
+    },
+    {
+        image: "assets/images/23/img1000.png",
+        answer: 3,
+        difficulty: 3
+    },
+    {
+        image: "assets/images/24/img1000.png",
+        answer: 4,
+        difficulty: 4
+    },
+    {
+        image: "assets/images/25/img1000.png",
+        answer: 5,
+        difficulty: 5
+    },
+    {
+        image: "assets/images/26/img1000.png",
+        answer: 6,
+        difficulty: 6
+    },
+    {
+        image: "assets/images/27/img1000.png",
+        answer: 7,
+        difficulty: 7
+    },
+    {
+        image: "assets/images/28/img1000.png",
+        answer: 8,
+        difficulty: 8
+    },
+    {
+        image: "assets/images/29/img1000.png",
+        answer: 9,
+        difficulty: 9
+    },
+    {
+        image: "assets/images/30/img1000.png",
+        answer: 10,
+        difficulty: 10
+    },
+    {
+        image: "assets/images/31/img1000.png",
+        answer: 11,
+        difficulty: 11
+    },
+    {
+        image: "assets/images/32/img1000.png",
+        answer: 12,
+        difficulty: 12
+    },
+    {
+        image: "assets/images/33/img1000.png",
+        answer: 13,
+        difficulty: 13
+    },
+    {
+        image: "assets/images/34/img1000.png",
+        answer: 14,
+        difficulty: 14
+    },
+    {
+        image: "assets/images/35/img1000.png",
+        answer: 15,
+        difficulty: 15
+    },
+    {
+        image: "assets/images/36/img1000.png",
+        answer: 16,
+        difficulty: 16
+    },
+    {
+        image: "assets/images/37/img1000.png",
+        answer: 17,
+        difficulty: 17
+    },
+    {
+        image: "assets/images/38/img1000.png",
+        answer: 18,
+        difficulty: 18
+    },
+    {
+        image: "assets/images/39/img1000.png",
+        answer: 19,
+        difficulty: 19
+    },
+    {
+        image: "assets/images/40/img1000.png",
+        answer: 20,
+        difficulty: 20
+    },
+    {
+        image: "assets/images/41/img1000.png",
+        answer: 1,
+        difficulty: 1
+    },
+    {
+        image: "assets/images/42/img1000.png",
+        answer: 2,
+        difficulty: 2
+    },
+    {
+        image: "assets/images/43/img1000.png",
+        answer: 3,
+        difficulty: 3
+    },
+    {
+        image: "assets/images/44/img1000.png",
+        answer: 4,
+        difficulty: 4
+    },
+    {
+        image: "assets/images/45/img1000.png",
+        answer: 5,
+        difficulty: 5
+    },
+    {
+        image: "assets/images/46/img1000.png",
+        answer: 6,
+        difficulty: 6
+    },
+    {
+        image: "assets/images/47/img1000.png",
+        answer: 7,
+        difficulty: 7
+    },
+    {
+        image: "assets/images/48/img1000.png",
+        answer: 8,
+        difficulty: 8
+    },
+    {
+        image: "assets/images/49/img1000.png",
+        answer: 9,
+        difficulty: 9
+    },
+    {
+        image: "assets/images/50/img1000.png",
+        answer: 10,
+        difficulty: 10
+    },
+    {
+        image: "assets/images/51/img1000.png",
+        answer: 11,
+        difficulty: 11
+    },
+    {
+        image: "assets/images/52/img1000.png",
+        answer: 12,
+        difficulty: 12
+    },
+    {
+        image: "assets/images/53/img1000.png",
+        answer: 13,
+        difficulty: 13
+    },
+    {
+        image: "assets/images/54/img1000.png",
+        answer: 14,
+        difficulty: 14
+    },
+    {
+        image: "assets/images/55/img1000.png",
+        answer: 15,
+        difficulty: 15
+    },
+    {
+        image: "assets/images/56/img1000.png",
+        answer: 16,
+        difficulty: 16
+    },
+    {
+        image: "assets/images/57/img1000.png",
+        answer: 17,
+        difficulty: 17
+    },
+    {
+        image: "assets/images/58/img1000.png",
+        answer: 18,
+        difficulty: 18
+    },
+    {
+        image: "assets/images/59/img1000.png",
+        answer: 19,
+        difficulty: 19
+    },
+    {
+        image: "assets/images/60/img1000.png",
+        answer: 20,
+        difficulty: 20
+    },
+    {
+        image: "assets/images/61/img1000.png",
+        answer: 1,
+        difficulty: 1
+    },
+    {
+        image: "assets/images/62/img1000.png",
+        answer: 2,
+        difficulty: 2
+    },
+    {
+        image: "assets/images/63/img1000.png",
+        answer: 3,
+        difficulty: 3
+    },
+    {
+        image: "assets/images/64/img1000.png",
+        answer: 4,
+        difficulty: 4
+    },
+    {
+        image: "assets/images/65/img1000.png",
+        answer: 5,
+        difficulty: 5
+    },
+    {
+        image: "assets/images/66/img1000.png",
+        answer: 6,
+        difficulty: 6
+    },
+    {
+        image: "assets/images/67/img1000.png",
+        answer: 7,
+        difficulty: 7
+    },
+    {
+        image: "assets/images/68/img1000.png",
+        answer: 8,
+        difficulty: 8
+    },
+    {
+        image: "assets/images/69/img1000.png",
+        answer: 9,
+        difficulty: 9
+    },
+    {
+        image: "assets/images/70/img1000.png",
+        answer: 10,
+        difficulty: 10
+    },
+    {
+        image: "assets/images/71/img1000.png",
+        answer: 11,
+        difficulty: 11
+    },
+    {
+        image: "assets/images/72/img1000.png",
+        answer: 12,
+        difficulty: 12
+    },
+    {
+        image: "assets/images/73/img1000.png",
+        answer: 13,
+        difficulty: 13
+    },
+    {
+        image: "assets/images/74/img1000.png",
+        answer: 14,
+        difficulty: 14
+    },
+    {
+        image: "assets/images/75/img1000.png",
+        answer: 15,
+        difficulty: 15
+    },
+    {
+        image: "assets/images/76/img1000.png",
+        answer: 16,
+        difficulty: 16
+    },
+    {
+        image: "assets/images/77/img1000.png",
+        answer: 17,
+        difficulty: 17
+    },
+    {
+        image: "assets/images/78/img1000.png",
+        answer: 18,
+        difficulty: 18
+    },
+    {
+        image: "assets/images/79/img1000.png",
+        answer: 19,
+        difficulty: 19
+    },
+    {
+        image: "assets/images/80/img1000.png",
+        answer: 20,
+        difficulty: 20
+    },
+    {
+        image: "assets/images/81/img1000.png",
+        answer: 1,
+        difficulty: 1
+    },
+    {
+        image: "assets/images/82/img1000.png",
+        answer: 2,
+        difficulty: 2
+    },
+    {
+        image: "assets/images/83/img1000.png",
+        answer: 3,
+        difficulty: 3
+    },
+    {
+        image: "assets/images/84/img1000.png",
+        answer: 4,
+        difficulty: 4
+    },
+    {
+        image: "assets/images/85/img1000.png",
+        answer: 5,
+        difficulty: 5
+    },
+    {
+        image: "assets/images/86/img1000.png",
+        answer: 6,
+        difficulty: 6
+    },
+    {
+        image: "assets/images/87/img1000.png",
+        answer: 7,
+        difficulty: 7
+    },
+    {
+        image: "assets/images/88/img1000.png",
+        answer: 8,
+        difficulty: 8
+    },
+    {
+        image: "assets/images/89/img1000.png",
+        answer: 9,
+        difficulty: 9
+    },
+    {
+        image: "assets/images/90/img1000.png",
+        answer: 10,
+        difficulty: 10
+    },
+    {
+        image: "assets/images/91/img1000.png",
+        answer: 11,
+        difficulty: 11
+    },
+    {
+        image: "assets/images/92/img1000.png",
+        answer: 12,
+        difficulty: 12
+    },
+    {
+        image: "assets/images/93/img1000.png",
+        answer: 13,
+        difficulty: 13
+    },
+    {
+        image: "assets/images/94/img1000.png",
+        answer: 14,
+        difficulty: 14
+    },
+    {
+        image: "assets/images/95/img1000.png",
+        answer: 15,
+        difficulty: 15
+    },
+    {
+        image: "assets/images/96/img1000.png",
+        answer: 16,
+        difficulty: 16
+    },
+    {
+        image: "assets/images/97/img1000.png",
+        answer: 17,
+        difficulty: 17
+    },
+    {
+        image: "assets/images/98/img1000.png",
+        answer: 18,
+        difficulty: 18
+    },
+    {
+        image: "assets/images/99/img1000.png",
+        answer: 19,
+        difficulty: 19
+    },
+    {
+        image: "assets/images/100/img1000.png",
+        answer: 20,
+        difficulty: 20
+    },
+];
