@@ -53,10 +53,10 @@ class CardManager {
 
     getRandomSpawn(answer) {
 
-      const RING_WIDTH = 250;
-      const MIN_DISTANCE = 500;
+      const RING_WIDTH = 200;
+      const MIN_DISTANCE = 400;
 
-      const minR =  (1 + answer/2)*RING_WIDTH;
+      const minR =  (1 + answer)*RING_WIDTH;
       const maxR = (answer + 20) * RING_WIDTH;
 
       while (true) {
