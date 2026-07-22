@@ -43,7 +43,7 @@ class FightManager {
           const d = this.damageTexts[i];
 
           d.life -= dt;
-          d.y += d.vy * dt;
+          d.yOffset += d.vy * dt;
 
           // slow down while moving upward
           d.vy += 180 * dt;
@@ -80,7 +80,7 @@ class FightManager {
 
               if (this.player.hp <= 0) {
                   this.active = false;
-                  return;
+                  return "gameOver";
               }
 
               this.turn = "player";
@@ -102,8 +102,9 @@ class FightManager {
               this.enemy.hp = Math.max(0, this.enemy.hp);
 
               if (this.enemy.hp <= 0) {
+                this.player.points += this.enemy.value;
                 this.active = false;
-                return;
+                return "playerWon";
               }
 
               this.turn = "enemy";
@@ -151,7 +152,7 @@ class FightManager {
 
         let damage = 0;
 
-        for (let i = 0; i < 5; i++) {
+        for (let i = 0; i < 10; i++) {
 
           const attack = Math.floor(Math.random() * (attackerAttack + 1));
           const defense = Math.floor(Math.random() * (defenderDefense + 1));
@@ -371,7 +372,7 @@ class FightManager {
           "PLAYER",
           this.player.hp,
           this.player.attack,
-          this.player.defense
+          this.player.defense 
       );
 
       this.drawPanel(
@@ -390,13 +391,13 @@ class FightManager {
 
           if (d.target === "player") {
 
-              x = canvas.width / 2 - gap - cardW / 2 + playerOffset;
-              y = canvas.height / 2 - cardH / 2 + 120 + d.yOffset;
+              x = canvas.width / 2 - gap * 0.55;
+              y = canvas.height / 2 - 40 + d.yOffset;;
 
           } else {
 
-              x = canvas.width / 2 + gap + cardW / 2 + enemyOffset;
-              y = canvas.height / 2 - cardH / 2 + 120 + d.yOffset;
+              x = canvas.width / 2 + gap * 0.55;
+              y = canvas.height / 2 - 40 + d.yOffset;
           }
 
           ctx.save();

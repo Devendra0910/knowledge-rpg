@@ -9,6 +9,7 @@ class World {
     constructor() {
 
         this.trees = [];
+        this.backgroundColor = "#3fa34d";
 
         for (let i = 0; i < 150; i++) {
 
@@ -31,7 +32,7 @@ class World {
     draw(ctx) {
 
         // Grass
-        ctx.fillStyle = "#3fa34d";
+        ctx.fillStyle = this.backgroundColor;
         ctx.fillRect(WORLD_MIN,WORLD_MIN,WORLD_SIZE,WORLD_SIZE)
 
         // Grid

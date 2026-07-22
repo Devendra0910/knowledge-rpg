@@ -1,14 +1,15 @@
 class CardManager {
     constructor() {
         this.cards = [];
-        for (let i = 0; i < CARD_DATA.length && i < CARD_SPAWNS.length; i++) {
+        for (let i = 0; i < CARD_DATA.length ; i++) {
           const data = CARD_DATA[i];
-          const spawn = CARD_SPAWNS[i];
+          
+          const pos = this.getRandomSpawn(data.answer);
 
           this.cards.push(
             new Card(
-              spawn.x,
-              spawn.y,
+              pos.x,
+              pos.y,
               data.image,
               data.answer,
               100
@@ -16,6 +17,90 @@ class CardManager {
       );
       }
     }
+
+    getNearestInQuadrants(px, py) {
+
+        const result = {
+          nw: Infinity,
+          ne: Infinity,
+          sw: Infinity,
+          se: Infinity
+        };
+
+        for (const card of this.cards) {
+
+          const dx = card.x - px;
+          const dy = card.y - py;
+
+          const dist = Math.hypot(dx, dy);
+
+          if (dx < 0 && dy < 0) {
+              result.nw = Math.min(result.nw, dist);
+          }
+          else if (dx >= 0 && dy < 0) {
+              result.ne = Math.min(result.ne, dist);
+          }
+          else if (dx < 0 && dy >= 0) {
+              result.sw = Math.min(result.sw, dist);
+          }
+          else {
+              result.se = Math.min(result.se, dist);
+          }
+      }
+
+        return result;
+    }
+
+    getRandomSpawn(answer) {
+
+      const RING_WIDTH = 250;
+      const MIN_DISTANCE = 500;
+
+      const minR =  (1 + answer/2)*RING_WIDTH;
+      const maxR = (answer + 20) * RING_WIDTH;
+
+      while (true) {
+
+          const angle = Math.random() * Math.PI * 2;
+
+          const radius = Math.sqrt(
+              Math.random() * (maxR * maxR - minR * minR) +
+              minR * minR
+          );
+
+          const x = radius * Math.cos(angle);
+          const y = radius * Math.sin(angle);
+
+          let valid = true;
+
+          for (const card of this.cards) {
+
+              const dx = card.x - x;
+              const dy = card.y - y;
+
+              if (dx * dx + dy * dy < MIN_DISTANCE * MIN_DISTANCE) {
+                  valid = false;
+                  break;
+              }
+          }
+
+          if (valid) {
+              return { x, y };
+          }
+      }
+    }
+
+    isCardNearby(x, y, radius) {
+
+      const r2 = radius * radius;
+
+      return this.cards.some(card => {
+          const dx = card.x - x;
+          const dy = card.y - y;
+          return dx * dx + dy * dy <= r2;
+      });
+    }
+
 
     draw(ctx) {
         for (const card of this.cards) {
