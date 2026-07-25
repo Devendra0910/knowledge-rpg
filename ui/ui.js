@@ -1,10 +1,16 @@
-function drawScorePanel(ctx, canvas, player) {
+function drawLeaderboard(ctx, canvas, players) {
 
-    const w = 240;
-    const h = 70;
+    const w = 720;
+    const rowHeight = 48;
+    const topPadding = 65;
+    const bottomPadding = 20;
+
+    const h = topPadding + players.length * rowHeight + bottomPadding;
 
     const x = (canvas.width - w) / 2;
     const y = 15;
+
+    const leaderboard = [...players].sort((a, b) => b.points - a.points);
 
     // Shadow
     ctx.fillStyle = "rgba(0,0,0,0.25)";
@@ -28,12 +34,49 @@ function drawScorePanel(ctx, canvas, player) {
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.fillStyle = "#b8860b";
-    ctx.fillText("🏆 SCORE", x + w / 2, y + 22);
+    //ctx.fillText("🏆 SCORE", x + w / 2, y + 22);
+    ctx.fillText("🏆 LEADERBOARD", x + w / 2, y + 22);
 
     // Score
+    //ctx.font = "bold 34px Arial";
+    //ctx.fillStyle = "#222";
+    //ctx.fillText(players[0].points, x + w / 2, y + 50);
+
     ctx.font = "bold 34px Arial";
     ctx.fillStyle = "#222";
-    ctx.fillText(player.points, x + w / 2, y + 50);
+    ctx.textAlign = "left";
+
+    leaderboard.forEach((p, index) => {
+
+      //const yPos = y + 40 + index * 30;
+
+      const yPos = y + 65 + index * 32;
+
+      const rank =
+        index === 0 ? "🥇" :
+        index === 1 ? "🥈" :
+        index === 2 ? "🥉" : `${index + 1}.`;
+
+      ctx.fillText(
+          `${rank} ${p.name}`,
+          x + 15,
+          yPos
+      );
+
+      speed = p.speed/100.0
+
+      ctx.textAlign = "right";
+
+      ctx.fillText(
+          `${p.points} VP   Lv ${p.attack.toFixed(1)}    Spd ${speed.toFixed(1)}`,
+          x + w - 15,
+          yPos
+      );
+
+      ctx.textAlign = "left";
+    });
+
+
 }
 
 function drawGameOver(ctx, canvas, player) {

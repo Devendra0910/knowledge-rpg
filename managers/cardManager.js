@@ -108,7 +108,47 @@ class CardManager {
         }
     }
 
+    getCardDistanceVector(player, card) {
+
+      const left = card.x - card.width / 2;
+      const right = card.x + card.width / 2;
+      const top = card.y - card.height / 2;
+      const bottom = card.y + card.height / 2;
+
+      const closestX = Math.max(left, Math.min(player.x, right));
+      const closestY = Math.max(top, Math.min(player.y, bottom));
+
+      const dx = player.x - closestX;
+      const dy = player.y - closestY;
+
+      return { dx, dy };
+    }
+
+    canReachCard(player, card) {
+
+      const { dx, dy } = this.getCardDistanceVector(player, card);
+      return dx * dx + dy * dy <= player.radius * player.radius;
+    }
+
+    distanceToCard(player, card) {
+
+      const { dx, dy } = this.getCardDistanceVector(player, card);
+      return Math.hypot(dx, dy);
+    }
+
     checkCollision(player) {
+
+        for (const card of this.cards) {
+
+          if (this.canReachCard(player, card)) {
+              return card;
+          }
+      }
+
+      return null;
+    }
+
+    /*checkCollision(player) {
 
         for (const card of this.cards) {
 
@@ -129,6 +169,38 @@ class CardManager {
       }
 
       return null;
+    }*/
+    
+    isBlocking(player, card) {
+      return card.answer > player.attack;
+    }
+    
+    checkMovementCollision(player) {
+
+        const SHRINK = 45;
+
+        for (const card of this.cards) {
+
+            if (!this.isBlocking(player, card))
+              continue;
+
+            const left   = card.x - card.width / 2 + SHRINK;
+            const right  = card.x + card.width / 2 - SHRINK;
+            const top    = card.y - card.height / 2 + SHRINK;
+            const bottom = card.y + card.height / 2 - SHRINK;
+
+            const closestX = Math.max(left, Math.min(player.x, right));
+            const closestY = Math.max(top, Math.min(player.y, bottom));
+
+            const dx = player.x - closestX;
+            const dy = player.y - closestY;
+
+            if (dx * dx + dy * dy <= player.radius * player.radius) {
+                return true;
+            }
+        }
+
+      return false;
     }
 
     removeCard(card) {

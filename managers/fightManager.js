@@ -27,7 +27,7 @@ class FightManager {
         this.floatingTexts.push({
           text: player.attack >= card.value
             ? "+" + card.value
-            : "-5",
+            : "-" + player.penalty,
             x: card.x,
             y: card.y,
             vy: -120,

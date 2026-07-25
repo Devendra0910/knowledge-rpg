@@ -919,4 +919,64 @@ const CARD_DATA = [
         answer: 3,
         difficulty: 3
     },
+    {
+        image: "assets/images/184/img1000.png",
+        answer: 4,
+        difficulty: 4
+    },
+    {
+        image: "assets/images/185/img1000.png",
+        answer: 5,
+        difficulty: 5
+    },
+    {
+        image: "assets/images/186/img1000.png",
+        answer: 6,
+        difficulty: 6
+    },
+    {
+        image: "assets/images/187/img1000.png",
+        answer: 7,
+        difficulty: 7
+    },
+    {
+        image: "assets/images/188/img1000.png",
+        answer: 8,
+        difficulty: 8
+    },
+    {
+        image: "assets/images/189/img1000.png",
+        answer: 9,
+        difficulty: 9
+    },
+    {
+        image: "assets/images/190/img1000.png",
+        answer: 10,
+        difficulty: 10
+    },
+    {
+        image: "assets/images/191/img1000.png",
+        answer: 11,
+        difficulty: 11
+    },
+    {
+        image: "assets/images/192/img1000.png",
+        answer: 12,
+        difficulty: 12
+    },
+    {
+        image: "assets/images/193/img1000.png",
+        answer: 13,
+        difficulty: 13
+    },
+    {
+        image: "assets/images/194/img1000.png",
+        answer: 14,
+        difficulty: 14
+    },
+    {
+        image: "assets/images/195/img1000.png",
+        answer: 15,
+        difficulty: 15
+    },
 ];

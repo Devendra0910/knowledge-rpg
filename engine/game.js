@@ -10,7 +10,19 @@ window.addEventListener("resize", resizeCanvas);
 resizeCanvas();
 
 const world = new World();
-const player = new Player(0, 0);
+
+const players = [
+    new Player(-100, 0),
+    //new Tortoise(100, 0),
+    //new Elephant(0,100),
+    //new Rabbit(0,-100)
+];
+
+const player = players[0];
+/*const tortoise = players[1];
+const elephant = players[2];
+const rabbit = players[3];*/
+
 const camera = new Camera();
 
 
@@ -20,9 +32,15 @@ let gameState = "explore";
 let gameTime = 0;
 
 const GAME_DURATION = 300; // 5 minutes
+const SPEED_MULTIPLIER = 10;
 
 const cardManager = new CardManager();
-const fightManager = new FightManager();
+//const fightManager = new FightManager();
+const effectsManager = new EffectsManager();
+
+let currentCard = null;
+
+const input = new InputManager(canvas);
 
 window.addEventListener("keydown", (e) => {
 
@@ -35,118 +53,128 @@ window.addEventListener("keydown", (e) => {
 });
 
 
-function gameLoop(timestamp) {
+function canAnswerQuestion() {
 
-    const dt = (timestamp - lastTime) / 1000;
-    lastTime = timestamp;
+    if (gameState !== "question") return false;
 
-    fps = Math.round(1 / dt);
+    if (input.hoveredAnswer === -1) return false;
 
-    const nearby = cardManager.isCardNearby(player.x, player.y, 2500);
-    //canvas.style.backgroundColor = nearby ? "#1b5e20" : "#7f0000";
-    world.backgroundColor = nearby ? "#3fa34d" : "#b22222";  
+    return true;
+}
+
+
+
+
+canvas.addEventListener("mousedown", () => {
+
+    if (!canAnswerQuestion()) return;
+
+    answerQuestion(input.hoveredAnswer);
+
+});
+
+
+/*canvas.addEventListener("mousedown", () => {
+    input.pressedAnswer = input.hoveredAnswer;
+    if (gameState !== "question") return;
+
+    if (input.hoveredAnswer === -1) return; 
+
+    answerQuestion(input.hoveredAnswer);
+
+});*/
+
+function answerQuestion(answer) {
+
+    if (answer === currentCard.answer) {
+
+        player.points += 4;
+
+        effectsManager.addFloatingText(
+            "+4",
+            currentCard.x,
+            currentCard.y,
+            "#4CAF50"
+        );
+
+    } else {
+
+        player.points -= 1;
+
+        effectsManager.addFloatingText(
+            "-1",
+            currentCard.x,
+            currentCard.y,
+            "#F44336"
+        );
+
+    }
+
+    cardManager.removeCard(currentCard);
+
+    currentCard = null;
+    gameState = "explore";
+
+    input.hoveredAnswer = -1;
+    input.pressedAnswer = -1;
+}
+
+canvas.addEventListener("mouseup", () => {
+    input.pressedAnswer = -1;
+});
+
+function updateTimer(dt) {
 
     if (gameState !== "gameOver") {
-      gameTime += dt;
+        gameTime += dt;
     }
 
     if (gameTime >= GAME_DURATION) {
-      gameState = "gameOver";
+        gameState = "gameOver";
     }
 
-    fightManager.updateFloatingTexts(dt);
-     
+}
+
+
+function updateGame(dt) {
+
     if (gameState === "explore") {
 
-       player.update(dt);
+        player.update(dt, cardManager);
 
+        if (player.hitCooldown <= 0) {
 
-       let touchedCard = null;
+            const touchedCard = cardManager.checkCollision(player);
 
-       if (player.hitCooldown <= 0) {
-          touchedCard = cardManager.checkCollision(player);
-       }
-
-       if (touchedCard) {
-          gameState = "fight";
-          fightManager.startFight(player,touchedCard);
-          //fightManager.update(dt);
-          //console.log("Fight started!");
-      }
-    }
-    else if (gameState === "fight") {
-        const result =  fightManager.update(dt);
-        if (result === "consume") {
-
-          gameState = "explore";
-
-          cardManager.removeCard(fightManager.card);
-
-          player.hp = 100;
-          player.defeatedCards += 1
-          player.attack = player.baseAttack + (player.defeatedCards/10)
-          player.speed = player.baseSpeed * (player.attack / player.baseAttack)
-          player.draw(ctx)
+            if (touchedCard) {
+                currentCard = touchedCard;
+                console.log("Question:", currentCard.answer);
+                gameState = "question";
+            }
         }
-
-        if (result === "penalty") {
-
-          gameState = "explore";
-          player.hitCooldown = 0.5;
-          player.points = Math.max(0, player.points - 5);
-          const dx = player.x - fightManager.card.x;
-          const dy = player.y - fightManager.card.y;
-
-          const len = Math.hypot(dx, dy);
-
-          player.x += (dx / len) * 40;
-          player.y += (dy / len) * 40;
-        }
-
     }
 
-    camera.update(player);
+    player.speed =
+        (player.baseSpeed + gameTime * player.speedMultiplier + player.points * player.pointsMultiplier)
+}
 
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+function drawWorld() {
+  
+  ctx.save();
 
-    ctx.save();
+  ctx.translate(-camera.x, -camera.y);
 
-    ctx.translate(-camera.x, -camera.y);
+  world.draw(ctx);
+  cardManager.draw(ctx);
+  player.draw(ctx);
+  effectsManager.draw(ctx);
 
-    world.draw(ctx);
-    cardManager.draw(ctx);
-    player.draw(ctx);
+  ctx.restore();
 
-    fightManager.draw(ctx);
+}
 
-    //ctx.save();
-    //ctx.setTransform(1, 0, 0, 1, 0, 0);
 
-    ctx.restore();
-    drawScorePanel(ctx, canvas, player);
-    
-    // Reset to screen coordinates
-    ctx.save();
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-
-    const q = cardManager.getNearestInQuadrants(player.x, player.y);
-
-		ctx.fillStyle = "white";
-		ctx.font = "bold 48px Arial";
-
-    TEXT_GAP = 35
-
-		ctx.textAlign = "left";
-		ctx.fillText(`Nearest Card Distance: ↖ ${Math.round(q.nw)}`, TEXT_GAP, TEXT_GAP);
-
-		ctx.textAlign = "right";
-		ctx.fillText(`Nearest Card Distance: ↗ ${Math.round(q.ne)}`, canvas.width - TEXT_GAP, TEXT_GAP);
-
-		ctx.textAlign = "left";
-		ctx.fillText(`Nearest Card Distance: ↙ ${Math.round(q.sw)}`, TEXT_GAP, canvas.height - TEXT_GAP);
-
-		ctx.textAlign = "right";
-		ctx.fillText(`Nearest Card Distance ↘ ${Math.round(q.se)}`, canvas.width - TEXT_GAP, canvas.height - TEXT_GAP);    
+function drawStatusPanel() {
 
     const remaining = Math.max(0, GAME_DURATION - gameTime);
     const minutes = Math.floor(remaining / 60);
@@ -212,6 +240,51 @@ function gameLoop(timestamp) {
       panelY + 126
     );
 
+
+}
+
+
+
+function gameLoop(timestamp) {
+
+    const dt = (timestamp - lastTime) / 1000;
+    lastTime = timestamp;
+
+    fps = Math.round(1 / dt);
+
+    const nearby = cardManager.isCardNearby(player.x, player.y, 2500);
+    //canvas.style.backgroundColor = nearby ? "#1b5e20" : "#7f0000";
+    world.backgroundColor = nearby ? "#3fa34d" : "#b22222"; 
+
+    /*tortoise.update(dt, cardManager, gameTime);
+    elephant.update(dt, cardManager, gameTime);
+    rabbit.update(dt, cardManager, gameTime);*/
+
+    updateTimer(dt);
+
+    effectsManager.update(dt);
+     
+    updateGame(dt);
+
+
+    camera.update(player);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    drawWorld();
+
+    if (gameState === "question") {
+      drawQuestionPopup(ctx,canvas,currentCard,input.hoveredAnswer,input.pressedAnswer);
+    }
+
+    //drawScorePanel(ctx, canvas, player);
+    drawLeaderboard(ctx, canvas, players);
+    
+    // Reset to screen coordinates
+    ctx.save();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+
+    drawStatusPanel();
+  
     ctx.restore();   
 
     if (gameState === "gameOver") {

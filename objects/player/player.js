@@ -4,10 +4,16 @@ class Player {
         this.y = y;
       
         this.radius = 84;
-        this.baseSpeed = 500;
-        this.speed = 500;
+        this.baseSpeed = 200;
+        this.speed = 200;
         this.cardImage = new Image()
         this.cardImage.src = "assets/player/knowledgeKnight.png";
+        this.attackMultiplier = 4;
+        this.pointsMultiplier = 2;
+        this.penaltyMultiplier = 0;
+        this.fillcolour = "dodgerblue";
+        this.strokeStyle = "white";
+        this.fillStyle = "white";
 
         this.hp = 100;
         this.baseAttack = 5;
@@ -15,9 +21,13 @@ class Player {
         this.points = 0;
         this.defeatedCards = 0;
         this.hitCooldown = 0;
+        this.name = "Devendra";
+        this.speedMultiplier = 2;
+        this.penalty = 10;
+        this.penaltyCount = 0;
     }
 
-    update(dt) {
+    update(dt,cardManager) {
 
       if (this.hitCooldown > 0)
         this.hitCooldown -= dt;
@@ -37,8 +47,22 @@ class Player {
           dy /= length;
       }
 
-      this.x += dx * this.speed * dt;
-      this.y += dy * this.speed * dt;
+      const moveX = dx * this.speed * dt;
+      const moveY = dy * this.speed * dt;
+
+      // Try moving on X
+      this.x += moveX;
+
+      if (cardManager.checkMovementCollision(this)) {
+        this.x -= moveX;
+      }
+
+      // Try moving on Y
+      this.y += moveY;
+
+      if (cardManager.checkMovementCollision(this)) {
+        this.y -= moveY;
+      } 
 
       this.x = Math.max(
         WORLD_MIN + this.radius,
@@ -50,6 +74,23 @@ class Player {
         Math.min(this.y, WORLD_MAX - this.radius)
       );
 
+    }
+
+    applyPenalty(card) {
+
+      this.hitCooldown = 0.5;
+      this.points = Math.max(0, this.points - this.penalty);
+      this.penaltyCount = this.penaltyCount + 1
+
+      const dx = this.x - card.x;
+      const dy = this.y - card.y;
+
+      const len = Math.hypot(dx, dy);
+
+      if (len > 0) {
+          this.x += (dx / len) * 40;
+          this.y += (dy / len) * 40;
+     }
     }
 
     /*draw(ctx) {
@@ -80,21 +121,21 @@ class Player {
       ctx.beginPath();
       ctx.arc(this.x, this.y, radius, 0, Math.PI * 2);
 
-      ctx.fillStyle = "dodgerblue";
+      ctx.fillStyle = this.fillcolour;
       ctx.fill();
 
-      ctx.strokeStyle = "white";
+      ctx.strokeStyle = this.strokeStyle;
       ctx.lineWidth = border;
       ctx.stroke();
 
       // Stats
-      ctx.fillStyle = "white";
+      ctx.fillStyle = this.fillStyle;
       ctx.font = `bold ${fontSize}px Arial`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
 
       ctx.fillText(
-        this.attack,
+        this.attack.toFixed(1),
         this.x,
         this.y
       );
